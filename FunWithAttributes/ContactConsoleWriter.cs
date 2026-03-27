@@ -11,8 +11,17 @@ public class ContactConsoleWriter(Contact contact)
     private ConsoleColor _color;
     public void Write()
     {
+        UseDefaultColor();
         WriteFirstName();
         WriteAge();
+    }
+
+    private void UseDefaultColor()
+    {
+        var deaultColorAttribute = (DefaultColorAttribute?)Attribute.GetCustomAttribute(typeof(Contact), typeof(DefaultColorAttribute));
+
+        if(deaultColorAttribute != null )
+            Console.ForegroundColor = deaultColorAttribute.Color;
     }
 
     private void WriteFirstName()

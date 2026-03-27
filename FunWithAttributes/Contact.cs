@@ -3,6 +3,7 @@ using System.Diagnostics;
 
 [DebuggerDisplay("First Name = {FirstName} and Age in Years = {AgeInYears}")]
 [DebuggerTypeProxy(typeof(ContactDebugDisplay))]
+[DefaultColor(Color = System.ConsoleColor.Magenta)]
 public class Contact
 {
     [Display("First Name: ", ConsoleColor.Green)]
